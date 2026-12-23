@@ -4,7 +4,7 @@
 
 Daniel Ari Friedman · Active Inference Institute · [daniel@activeinference.institute](mailto:daniel@activeinference.institute)
 
-**Preprint** · [DOI 10.5281/zenodo.25580011](https://doi.org/10.5281/zenodo.25580011) · [Concept DOI 10.5281/zenodo.25580010](https://doi.org/10.5281/zenodo.25580010) · [Zenodo record 25580011](https://zenodo.org/records/25580011) · [Source release v2026.12.23](https://github.com/ActiveInferenceInstitute/gnn-domain-language/releases/tag/v2026.12.23) · [Offline HTML](paper/gnn-domain-language.html) · [Source on main](https://github.com/ActiveInferenceInstitute/gnn-domain-language/tree/main)
+**Preprint** · [DOI 10.5281/zenodo.25580011](https://doi.org/10.5281/zenodo.25580011) · [Concept DOI 10.5281/zenodo.25580010](https://doi.org/10.5281/zenodo.25580010) · [Zenodo record 25580011](https://zenodo.org/records/25580011) · [alphaXiv AI Track discussion](https://www.alphaxiv.org/abs/2612.grounded-language-conversational-repair) · [Source release v2026.12.23](https://github.com/ActiveInferenceInstitute/gnn-domain-language/releases/tag/v2026.12.23) · [Offline HTML](paper/gnn-domain-language.html) · [Source on main](https://github.com/ActiveInferenceInstitute/gnn-domain-language/tree/main)
 
 **Status: published research preprint; DOI [10.5281/zenodo.25580011](https://doi.org/10.5281/zenodo.25580011) · Source release [v2026.12.23](https://github.com/ActiveInferenceInstitute/gnn-domain-language/tree/v2026.12.23).** Publication-ready manuscript for Grounded language and conversational repair in the Active Inference Institute GNN domain series, with the verified pilot code, pinned evidence, tests, historical receipt, six-chapter manuscript and tracked PDF, HTML and offline receipt.
 

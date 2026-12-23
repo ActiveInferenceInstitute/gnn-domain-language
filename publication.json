@@ -1,4 +1,9 @@
 {
+  "alphaxiv": {
+    "slug": "2612.grounded-language-conversational-repair",
+    "track": "ai",
+    "url": "https://www.alphaxiv.org/abs/2612.grounded-language-conversational-repair"
+  },
   "alt": "Graphical abstract. When is a question better than a guess?. Gate passes: group split disjoint; train labels 54 asked/both classes and Human clarification prediction (held-out 48 scenes): empirical baseline Simulated respondent: at turn budget 3, never_ask accuracy 0.7708 with. Scope: Release a replay showing alternative referents and the question that would separate them. Counterfactual answers require a respondent model. A recorded dialogue supplies one realized path.",
   "category": "Communication",
   "components": {
