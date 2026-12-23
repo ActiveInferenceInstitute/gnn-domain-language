@@ -1,6 +1,6 @@
 # Grounded language and conversational repair pilot
 
-Local exploratory synthetic reference-game pilot for Deferred Study 16. No remote write or public release occurred.
+Local exploratory synthetic reference-game pilot for GNN Research Study 16. No remote write or public release occurred.
 
 ## Gate checks
 
