@@ -1,0 +1,110 @@
+{
+  "title": "Grounded language and conversational repair: when is a question better than a guess?",
+  "question": "When is a question better than a guess?",
+  "slug": "language",
+  "category": "Communication",
+  "headlines": [
+    "Gate passes: group split disjoint; train labels 54 asked/both classes and",
+    "Human clarification prediction (held-out 48 scenes): empirical baseline",
+    "Simulated respondent: at turn budget 3, never_ask accuracy 0.7708 with"
+  ],
+  "design": {
+    "data": "8 synthetic scene/dialogue groups × 24 scenes (4 objects; color/shape/size Speaker utterance mentions one or two target attributes; listener candidates",
+    "mechanism": "Infer intended objects, relations and shared knowledge from an instruction and partial scene. Ask a contrastive question, place an object or revise. Minimize scene errors and unnecessary turns.",
+    "comparison": "Withhold later turns. Compare always-ask, never-ask and entropy-threshold policies. Score human clarification prediction on held-out dialogues and scene accuracy per turn with a simulated respondent.",
+    "gate": "Proceed once scene or dialogue grouping blocks leakage and the held-out labels can support a clarification baseline. Defer alternative-turn claims if they depend on untested respondent behavior."
+  },
+  "gate_lines": [
+    "all_policies_share_respondent_and_budgets: True",
+    "clarification_baseline_finite: True",
+    "held_out_groups: 2",
+    "held_out_labels_both_classes: True",
+    "held_out_scenes: 48",
+    "pilot_gate_satisfied: True",
+    "scene_group_split_disjoint: True"
+  ],
+  "footer": "Release a replay showing alternative referents and the question that would separate them. Counterfactual answers require a respondent model. A recorded dialogue supplies one realized path.",
+  "alt": "Graphical abstract. When is a question better than a guess?. Gate passes: group split disjoint; train labels 54 asked/both classes and Human clarification prediction (held-out 48 scenes): empirical baseline Simulated respondent: at turn budget 3, never_ask accuracy 0.7708 with. Scope: Release a replay showing alternative referents and the question that would separate them. Counterfactual answers require a respondent model. A recorded dialogue supplies one realized path.",
+  "primary": {
+    "heading": "Simulated respondent accuracy by turn budget (held-out scenes)",
+    "header": [
+      "Policy",
+      "Budget 1 accuracy",
+      "Budget 2 accuracy",
+      "Budget 3 accuracy",
+      "Mean questions @3",
+      "Mean turns @3",
+      "Unnecessary question rate @3"
+    ],
+    "rows": [
+      [
+        "never_ask",
+        "0.7708",
+        "0.7708",
+        "0.7708",
+        "0.000",
+        "1.000",
+        "0.000"
+      ],
+      [
+        "always_ask",
+        "0.7708",
+        "0.9375",
+        "0.9792",
+        "2.000",
+        "3.000",
+        "0.500"
+      ],
+      [
+        "entropy_threshold",
+        "0.7708",
+        "1.0000",
+        "1.0000",
+        "0.521",
+        "1.521",
+        "0.000"
+      ]
+    ]
+  },
+  "secondary": {
+    "heading": "Human clarification prediction on held-out scene groups",
+    "header": [
+      "Predictor",
+      "Accuracy",
+      "Brier",
+      "Log loss",
+      "Predicted ask rate"
+    ],
+    "rows": [
+      [
+        "empirical candidate-count baseline",
+        "—",
+        "0.1607",
+        "0.4973",
+        "—"
+      ],
+      [
+        "never_ask",
+        "0.5625",
+        "0.4375",
+        "1.0666",
+        "0.0000"
+      ],
+      [
+        "always_ask",
+        "0.4375",
+        "0.5625",
+        "1.3413",
+        "1.0000"
+      ],
+      [
+        "entropy_threshold",
+        "0.8125",
+        "0.1875",
+        "0.5173",
+        "0.5000"
+      ]
+    ]
+  },
+  "short": "language"
+}

@@ -1,0 +1,86 @@
+{
+  "clarification_prediction": {
+    "baseline": "Laplace-smoothed empirical probability by candidate count fit on training groups",
+    "labels": "held-out scene human_asked labels; train groups fit empirical Laplace-smoothed baseline by initial candidate count",
+    "policy_probability": "0.9 for model's binary ask decision, 0.1 for no-ask, for log loss reporting"
+  },
+  "date": "2026-12-22",
+  "limitations": [
+    "Synthetic reference scenes and simulated respondent; CoDraw-iCR was not downloaded.",
+    "Human clarification labels are synthetic draws from an entropy/bias rule, not human annotations.",
+    "Respondent is deterministic and truthful; counterfactual answers require a separately specified respondent model.",
+    "Dialogue grouping is by synthetic scene family; no real dialogue leakage test."
+  ],
+  "release_boundary": "Local exploratory synthetic reference-game pilot only. No remote writes, publication, merge or deposit. No human-behavior or CoDraw empirical claim.",
+  "respondent_and_policies": {
+    "entropy_threshold_bits": 0.5,
+    "final_guess": "deterministic smallest candidate index when stopping or at final turn",
+    "max_turns_by_budget": [
+      1,
+      2,
+      3
+    ],
+    "policies": {
+      "always_ask": "ask fixed attributes color then shape while turns remain, even if prior candidates are unique",
+      "entropy_threshold": "ask the attribute maximizing expected entropy reduction while candidate entropy exceeds 0.5 bits and a guess turn remains; otherwise guess",
+      "never_ask": "guess immediately without questions"
+    },
+    "respondent": "simulated deterministic truthful attribute answer from the sealed target object"
+  },
+  "scenes": {
+    "attributes": [
+      "color",
+      "shape",
+      "size"
+    ],
+    "group_biases": [
+      -0.9,
+      -0.5,
+      -0.2,
+      0.1,
+      0.5,
+      0.8,
+      0.35,
+      -0.25
+    ],
+    "groups": 8,
+    "held_out_groups": [
+      6,
+      7
+    ],
+    "human_label_rule": "probability = clip(0.14 + 0.38*entropy_uniform(candidate_count) + 0.12*group_bias, 0.05, 0.95); deterministic seeded draw",
+    "objects_per_scene": 4,
+    "scenes_per_group": 24,
+    "seed_base": 16000,
+    "total_scenes": 192,
+    "train_groups": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "utterance": "speaker mentions one or two target attributes; listener candidates are objects matching all mentioned attribute values",
+    "values": {
+      "color": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "shape": [
+        "circle",
+        "square",
+        "triangle",
+        "star"
+      ],
+      "size": [
+        "small",
+        "large"
+      ]
+    }
+  },
+  "schema": "language-repair-pilot-protocol/v1",
+  "study": "Deferred Study 16: Grounded language and conversational repair"
+}

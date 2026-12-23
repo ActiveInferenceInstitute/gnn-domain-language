@@ -1,0 +1,87 @@
+{
+  "analysis": {
+    "file": "evidence/analysis.json",
+    "sha256": "5bf3959ddedb706e0507c4447afcf1e9ec0b50a8c815ed8a8b040e9b360bb91f"
+  },
+  "code_files_sha256": {
+    "language_study/__init__.py": "22c07d10a5ef39cd1754a1c02890425a7b30c7f1015e72776d2ff37b6512b125",
+    "language_study/core.py": "6e5264b40275472bd31c9217ce808b8110a03f0416b8c51c96234821d8f59b18",
+    "language_study/study.py": "ed3a7fabb1f1bec38ac7aaa992703341f97ffa6a23857f7f200ec073545d8c38",
+    "run.sh": "060a331c5f4c53f3dd3cddcd531ad70cae421ae871f266df3f9ff56e43145e01",
+    "tests/test_core.py": "68827daaa36d9ce8cff8ccbd59e1d4ce609a47fd980fd1e6ffb74134879b0ae8",
+    "tests/test_study.py": "a7e6c2845f77f832b8e07c12d9bfa8ff3a14ab12e6aafeb0d06d4354838ee30c"
+  },
+  "deferred_rank": 16,
+  "evidence": {
+    "files_sha256": {
+      "analysis.json": "5bf3959ddedb706e0507c4447afcf1e9ec0b50a8c815ed8a8b040e9b360bb91f",
+      "baseline-clarification.json": "65a37c6609eac64105c9d27b85acc2488e3082f7341c8075ee793149667bc864",
+      "protocol.json": "2a89d8efafe2de428574b269754afdcb18fcde34ba098a3ca8ee7a7aeab18131",
+      "report.md": "6b7d5064a9f5b205509a861b52b3e7c052d94ae62e504b1ca3b953f466e684ff",
+      "scene-results.json": "a096b922dc66fc6f8fd4d7a26cb35a8fc207259f9b3771c1e87d4f503df9ddfb"
+    },
+    "manifest": "evidence/manifest.json",
+    "manifest_sha256": "719ef902066ea93d59728ce9a932a378b22e14e8d3201166f5ca46f0bb5994ec",
+    "replay": {
+      "command": "PYTHON=python3.13 sh run.sh verify",
+      "evidence_files_checked": 5,
+      "log": "verification/replay.log",
+      "log_sha256": "e154f4cf93582793966120f591fac73a1c2976e29629f08dd042ce1d613159d2",
+      "ok": true,
+      "replayed_files": 5
+    },
+    "study_run_log": "verification/study.log",
+    "study_run_log_sha256": "3489c21ff4de551288585cc337e80ca8a95db675c1fe2acb44c33fedefbb139c"
+  },
+  "gate_checks": {
+    "all_policies_share_respondent_and_budgets": true,
+    "clarification_baseline_finite": true,
+    "held_out_groups": 2,
+    "held_out_labels_both_classes": true,
+    "held_out_scenes": 48,
+    "pilot_gate_satisfied": true,
+    "scene_group_split_disjoint": true,
+    "train_groups": 6,
+    "train_labels_both_classes": true
+  },
+  "id": "16",
+  "name": "gnn-deferred-16-language",
+  "protocol": {
+    "file": "evidence/protocol.json",
+    "sha256": "2a89d8efafe2de428574b269754afdcb18fcde34ba098a3ca8ee7a7aeab18131"
+  },
+  "python": "3.13.18",
+  "release": {
+    "merged": false,
+    "public_release": false,
+    "remote_actions": "none",
+    "state": "local exploratory candidate, unreleased",
+    "uploaded": false
+  },
+  "schema": "gnn-deferred-study-verification/v1",
+  "stage": "exploratory-local-pilot",
+  "study_metadata": {
+    "date": "2026-12-22",
+    "release_boundary": "Local exploratory synthetic reference-game pilot only. No remote writes, publication, merge or deposit. No human-behavior or CoDraw empirical claim.",
+    "study": "Deferred Study 16: Grounded language and conversational repair"
+  },
+  "test_runs": {
+    "Python 3.13.18": {
+      "command": "PYTHON=python3.13 sh run.sh check",
+      "log": "verification/check.log",
+      "log_sha256": "a21bce47beec3b08050685c0b815e71aa0369c2b0d8ea77c5fba1d57dce53fbe",
+      "skipped": 0,
+      "status": "pass",
+      "test_index": "verification/test-index.csv",
+      "test_index_sha256": "82d326e0280d9cc565f49d2298f391d040b1e779fcff1752e75b932f2ea7936d",
+      "tests": 7
+    }
+  },
+  "verification_logs_sha256": {
+    "verification/check.log": "a21bce47beec3b08050685c0b815e71aa0369c2b0d8ea77c5fba1d57dce53fbe",
+    "verification/replay.log": "e154f4cf93582793966120f591fac73a1c2976e29629f08dd042ce1d613159d2",
+    "verification/study.log": "3489c21ff4de551288585cc337e80ca8a95db675c1fe2acb44c33fedefbb139c",
+    "verification/test-index.csv": "82d326e0280d9cc565f49d2298f391d040b1e779fcff1752e75b932f2ea7936d"
+  },
+  "verified_utc": "2026-12-23T02:18:07+00:00"
+}

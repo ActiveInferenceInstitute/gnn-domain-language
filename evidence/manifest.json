@@ -1,0 +1,34 @@
+{
+  "code_files": {
+    "language_study/__init__.py": "22c07d10a5ef39cd1754a1c02890425a7b30c7f1015e72776d2ff37b6512b125",
+    "language_study/core.py": "6e5264b40275472bd31c9217ce808b8110a03f0416b8c51c96234821d8f59b18",
+    "language_study/study.py": "ed3a7fabb1f1bec38ac7aaa992703341f97ffa6a23857f7f200ec073545d8c38",
+    "run.sh": "43db687dfc7f9e910fc8287d5c882779631b6d19f762f12a7101364f65dea37b",
+    "tests/test_core.py": "68827daaa36d9ce8cff8ccbd59e1d4ce609a47fd980fd1e6ffb74134879b0ae8",
+    "tests/test_study.py": "a7e6c2845f77f832b8e07c12d9bfa8ff3a14ab12e6aafeb0d06d4354838ee30c"
+  },
+  "created_by": "language_study.study",
+  "evidence_files": {
+    "analysis.json": {
+      "bytes": 15769,
+      "sha256": "5bf3959ddedb706e0507c4447afcf1e9ec0b50a8c815ed8a8b040e9b360bb91f"
+    },
+    "baseline-clarification.json": {
+      "bytes": 11561,
+      "sha256": "65a37c6609eac64105c9d27b85acc2488e3082f7341c8075ee793149667bc864"
+    },
+    "protocol.json": {
+      "bytes": 2837,
+      "sha256": "2a89d8efafe2de428574b269754afdcb18fcde34ba098a3ca8ee7a7aeab18131"
+    },
+    "report.md": {
+      "bytes": 1630,
+      "sha256": "6b7d5064a9f5b205509a861b52b3e7c052d94ae62e504b1ca3b953f466e684ff"
+    },
+    "scene-results.json": {
+      "bytes": 119019,
+      "sha256": "a096b922dc66fc6f8fd4d7a26cb35a8fc207259f9b3771c1e87d4f503df9ddfb"
+    }
+  },
+  "schema": "language-repair-manifest/v1"
+}
