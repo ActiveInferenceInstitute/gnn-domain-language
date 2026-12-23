@@ -1,0 +1,453 @@
+{
+  "held_out_brier": 0.160711825,
+  "held_out_labels": {
+    "asked": 21,
+    "not_asked": 27
+  },
+  "held_out_log_loss": 0.497282877,
+  "probability_by_candidate_count": {
+    "1": 0.175675676,
+    "2": 0.489795918,
+    "3": 0.695652174,
+    "4": 0.833333333
+  },
+  "rows": [
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 144
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 145
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 146
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 147
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 148
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 149
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 150
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 151
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 152
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 153
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.6795105916727538,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 1,
+      "log_loss": 1.739115735742633,
+      "scene_id": 154
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 155
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 156
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 157
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 158
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.6795105916727538,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 1,
+      "log_loss": 1.739115735742633,
+      "scene_id": 159
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 160
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 161
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 162
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 6,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 163
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.23990004164931278,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 2,
+      "log_loss": 0.6729444732424258,
+      "scene_id": 164
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.48393194706994325,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 3,
+      "log_loss": 1.1895840668738362,
+      "scene_id": 165
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 166
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.23990004164931278,
+      "group_id": 6,
+      "human_asked": 0,
+      "initial_candidate_count": 2,
+      "log_loss": 0.6729444732424258,
+      "scene_id": 167
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 168
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 169
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 170
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.23990004164931278,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 2,
+      "log_loss": 0.6729444732424258,
+      "scene_id": 171
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 172
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.23990004164931278,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 2,
+      "log_loss": 0.6729444732424258,
+      "scene_id": 173
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 174
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 175
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 176
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 177
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 178
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 179
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 180
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.23990004164931278,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 2,
+      "log_loss": 0.6729444732424258,
+      "scene_id": 181
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.6795105916727538,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 1,
+      "log_loss": 1.739115735742633,
+      "scene_id": 182
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 183
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 184
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 185
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 186
+    },
+    {
+      "baseline_probability": 0.695652174,
+      "brier": 0.09262759924385634,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 3,
+      "log_loss": 0.3629054936893685,
+      "scene_id": 187
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 188
+    },
+    {
+      "baseline_probability": 0.175675676,
+      "brier": 0.03086194302410519,
+      "group_id": 7,
+      "human_asked": 0,
+      "initial_candidate_count": 1,
+      "log_loss": 0.19319122903085847,
+      "scene_id": 189
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 190
+    },
+    {
+      "baseline_probability": 0.489795918,
+      "brier": 0.2603082049146189,
+      "group_id": 7,
+      "human_asked": 1,
+      "initial_candidate_count": 2,
+      "log_loss": 0.713766467762681,
+      "scene_id": 191
+    }
+  ],
+  "train_clarification_rate": 0.375,
+  "train_labels": {
+    "asked": 54,
+    "not_asked": 90
+  }
+}

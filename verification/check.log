@@ -1,0 +1,12 @@
+test_all_policies_and_turn_budgets (test_core.LanguageCoreTests.test_all_policies_and_turn_budgets) ... ok
+test_clarification_and_baseline (test_core.LanguageCoreTests.test_clarification_and_baseline) ... ok
+test_entropy_and_respondent (test_core.LanguageCoreTests.test_entropy_and_respondent) ... ok
+test_policy_behaviour_contracts (test_core.LanguageCoreTests.test_policy_behaviour_contracts) ... ok
+test_scene_generation_and_group_split (test_core.LanguageCoreTests.test_scene_generation_and_group_split) ... ok
+test_generate_and_verify_evidence (test_study.LanguageStudyTests.test_generate_and_verify_evidence) ... ok
+test_protocol_explicitly_synthetic_and_grouped (test_study.LanguageStudyTests.test_protocol_explicitly_synthetic_and_grouped) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.025s
+
+OK

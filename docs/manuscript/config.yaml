@@ -1,0 +1,33 @@
+paper:
+  title: "Grounded language and conversational repair: when is a question better than a guess?"
+  cover:
+    image: docs/manuscript/figures/cover.png
+    alt: "Graphical abstract. When is a question better than a guess?. Gate passes: group split disjoint; train labels 54 asked/both classes and Human clarification prediction (held-out 48 scenes): empirical baseline Simulated respondent: at turn budget 3, never_ask accuracy 0.7708 with. Scope: Release a replay showing alternative referents and the question that would separate them. Counterfactual answers require a respondent model. A recorded dialogue supplies one realized path."
+  frontmatter:
+  - 00a_plate.md
+  - 00b_plate.md
+  - 00c_plate.md
+  - 00d_plate.md
+authors:
+- name: Daniel Ari Friedman
+  affiliation: Active Inference Institute
+  email: daniel@activeinference.institute
+  orcid: 0000-0001-6232-9096
+publication:
+  release_status: unreleased
+metadata:
+  language: en
+manuscript_dir: docs/manuscript
+rendering:
+  section_breaks: false
+  figure_height_fraction: 0.59
+  front_matter_figure_height_fraction: 0.64
+  cover_height_fraction: 0.51
+  include_date: false
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
