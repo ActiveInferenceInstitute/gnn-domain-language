@@ -19,7 +19,7 @@
   achieves 1.0 accuracy with .521 mean questions and zero unnecessary
   questions; always_ask reaches .9792 with 2.0 questions and 50% unnecessary
   question scenes; never_ask .7708 with 0 questions.
-- **Deferred:** CoDraw-iCR ingestion, human annotations, noisy or strategic
+- **Out of scope:** CoDraw-iCR ingestion, human annotations, noisy or strategic
   respondents, multi-turn speaker behavior, real dialogue leakage tests.
 - **Boundary:** synthetic protocol only; no remote/public/archive action;
   prior receipts preserved.

@@ -47,7 +47,7 @@ def sha256_file(path: Path) -> str:
 def collect_protocol() -> dict[str, Any]:
     return {
         "schema": "language-repair-pilot-protocol/v1",
-        "study": "Deferred Study 16: Grounded language and conversational repair",
+        "study": "GNN Research Study 16: Grounded language and conversational repair",
         "date": "2026-12-22",
         "release_boundary": "Local exploratory synthetic reference-game pilot only. No remote writes, publication, merge or deposit. No human-behavior or CoDraw empirical claim.",
         "scenes": {
@@ -177,7 +177,7 @@ def write_report(path: Path, analysis: dict[str, Any]) -> None:
     lines = [
         "# Grounded language and conversational repair pilot",
         "",
-        "Local exploratory synthetic reference-game pilot for Deferred Study 16. No remote write or public release occurred.",
+        "Local exploratory synthetic reference-game pilot for GNN Research Study 16. No remote write or public release occurred.",
         "",
         "## Gate checks",
         "",

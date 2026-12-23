@@ -1,1 +1,1 @@
-"""Local exploratory pilot for Deferred Study 16 (grounded language repair)."""
+"""Local exploratory pilot for GNN Research Study 16 (grounded language repair)."""

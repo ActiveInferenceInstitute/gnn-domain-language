@@ -1113,7 +1113,7 @@
         }
       },
       "schema": "language-repair-pilot-protocol/v1",
-      "study": "Deferred Study 16: Grounded language and conversational repair"
+      "study": "GNN Research Study 16: Grounded language and conversational repair"
     },
     "scene-results.json": [
       {
@@ -6737,10 +6737,10 @@
   "evidence_files_sha256": {
     "analysis.json": "5bf3959ddedb706e0507c4447afcf1e9ec0b50a8c815ed8a8b040e9b360bb91f",
     "baseline-clarification.json": "65a37c6609eac64105c9d27b85acc2488e3082f7341c8075ee793149667bc864",
-    "protocol.json": "2a89d8efafe2de428574b269754afdcb18fcde34ba098a3ca8ee7a7aeab18131",
+    "protocol.json": "fc4ec78b91d54465418dc01e9222bdfe88958e148e5ffaba45410c70d904ae64",
     "scene-results.json": "a096b922dc66fc6f8fd4d7a26cb35a8fc207259f9b3771c1e87d4f503df9ddfb"
   },
-  "evidence_manifest_sha256": "495410da01de79e6e53694b5db2120fbeb96c6be70cf8e82c8dd0f2b1f20288f",
+  "evidence_manifest_sha256": "9d4de7c7490f130e259bc02dd8bd64ca21e24371462ae8b8023603bdcea9bee1",
   "study": 16,
   "title": "Grounded language and conversational repair"
 }
