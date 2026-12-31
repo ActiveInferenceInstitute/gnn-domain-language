@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import statistics
 import tempfile
 from pathlib import Path
@@ -20,6 +21,7 @@ from .core import (
     SCENES_PER_GROUP,
     SEED_BASE,
     TRAIN_GROUPS,
+    Scene,
     clarification_summary,
     empirical_clarification_baseline,
     generate_scenes,
@@ -93,14 +95,15 @@ def collect_protocol() -> dict[str, Any]:
     }
 
 
-def run_all() -> tuple[list[Any], list[Any], list[dict[str, Any]]]:
+def run_all() -> tuple[list[Scene], list[Scene], list[dict[str, Any]]]:
     scenes = generate_scenes()
     train, held = split_scenes(scenes)
     rows = []
     for scene in held:
         for policy in POLICIES:
             for max_turns in MAX_TURNS_BY_BUDGET:
-                result = run_policy(scene, policy, max_turns=max_turns)
+                answers: list[tuple[str, str]] = []
+                result = run_policy(scene, policy, max_turns=max_turns, answers=answers)
                 rows.append(
                     {
                         "scene_id": scene.scene_id,
@@ -108,6 +111,7 @@ def run_all() -> tuple[list[Any], list[Any], list[dict[str, Any]]]:
                         "policy": policy,
                         "max_turns": max_turns,
                         "human_asked": scene.human_asked,
+                        "respondent_answers": answers,
                         "initial_candidate_count": result["initial_candidate_count"],
                         "initial_entropy_bits": result["initial_entropy_bits"],
                         **{k: v for k, v in result.items() if k not in ("policy", "max_turns", "initial_candidate_count", "initial_entropy_bits")},
@@ -116,7 +120,36 @@ def run_all() -> tuple[list[Any], list[Any], list[dict[str, Any]]]:
     return train, held, rows
 
 
-def summarize(train: list[Any], held: list[Any], rows: list[dict[str, Any]]) -> dict[str, Any]:
+def shared_respondent_and_budgets(held: list[Scene], rows: list[dict[str, Any]]) -> bool:
+    scenes = {scene.scene_id: scene for scene in held}
+    expected = {
+        (scene_id, policy, budget)
+        for scene_id in scenes
+        for policy in POLICIES
+        for budget in MAX_TURNS_BY_BUDGET
+    }
+    seen = set()
+    for row in rows:
+        key = (row["scene_id"], row["policy"], row["max_turns"])
+        if key not in expected or key in seen:
+            return False
+        seen.add(key)
+        scene = scenes[row["scene_id"]]
+        answers = row.get("respondent_answers", ())
+        if (
+            row["group_id"] != scene.group_id
+            or row["human_asked"] != scene.human_asked
+            or len(answers) != row["questions"]
+            or not (1 <= row["turns"] == row["questions"] + 1 <= row["max_turns"])
+        ):
+            return False
+        target = scene.objects[scene.target_index]
+        if any(attribute not in ATTRIBUTES or target[attribute] != value for attribute, value in answers):
+            return False
+    return seen == expected
+
+
+def summarize(train: list[Scene], held: list[Scene], rows: list[dict[str, Any]]) -> dict[str, Any]:
     baseline = empirical_clarification_baseline(train, held)
     policies = {}
     for policy in POLICIES:
@@ -151,17 +184,31 @@ def summarize(train: list[Any], held: list[Any], rows: list[dict[str, Any]]) -> 
         }
     train_labels = baseline["train_labels"]
     held_labels = baseline["held_out_labels"]
+    train_groups = {scene.group_id for scene in train}
+    held_groups = {scene.group_id for scene in held}
     gate = {
-        "scene_group_split_disjoint": set(TRAIN_GROUPS).isdisjoint(HELD_OUT_GROUPS),
-        "train_groups": len(TRAIN_GROUPS),
-        "held_out_groups": len(HELD_OUT_GROUPS),
+        "scene_group_split_disjoint": train_groups.isdisjoint(held_groups),
+        "train_groups": len(train_groups),
+        "held_out_groups": len(held_groups),
         "train_labels_both_classes": train_labels["asked"] > 0 and train_labels["not_asked"] > 0,
         "held_out_labels_both_classes": held_labels["asked"] > 0 and held_labels["not_asked"] > 0,
-        "clarification_baseline_finite": baseline["held_out_brier"] == baseline["held_out_brier"],
-        "all_policies_share_respondent_and_budgets": True,
+        "clarification_baseline_finite": all(
+            math.isfinite(baseline[metric]) for metric in ("held_out_brier", "held_out_log_loss")
+        ),
+        "all_policies_share_respondent_and_budgets": shared_respondent_and_budgets(held, rows),
         "held_out_scenes": len(held),
-        "pilot_gate_satisfied": True,
     }
+    gate["pilot_gate_satisfied"] = (
+        train_groups == set(TRAIN_GROUPS)
+        and held_groups == set(HELD_OUT_GROUPS)
+        and len(train) == SCENES_PER_GROUP * len(TRAIN_GROUPS)
+        and len(held) == SCENES_PER_GROUP * len(HELD_OUT_GROUPS)
+        and gate["scene_group_split_disjoint"]
+        and gate["train_labels_both_classes"]
+        and gate["held_out_labels_both_classes"]
+        and gate["clarification_baseline_finite"]
+        and gate["all_policies_share_respondent_and_budgets"]
+    )
     return {
         "schema": "language-repair-pilot-analysis/v1",
         "unit_of_analysis": "held-out synthetic scene (48 scenes from 2 unseen scene groups); deterministic simulated respondent",
@@ -231,7 +278,9 @@ def generate_all(out_dir: Path) -> None:
     train, held, rows = run_all()
     analysis = summarize(train, held, rows)
     write_json(out_dir / "protocol.json", collect_protocol())
-    write_json(out_dir / "scene-results.json", rows)
+    # Question traces are checked above. Preserve the published result format.
+    published_rows = [{k: v for k, v in row.items() if k != "respondent_answers"} for row in rows]
+    write_json(out_dir / "scene-results.json", published_rows)
     write_json(out_dir / "baseline-clarification.json", analysis["clarification_baseline"])
     write_json(out_dir / "analysis.json", analysis)
     write_report(out_dir / "report.md", analysis)
@@ -266,7 +315,15 @@ def verify_existing() -> dict[str, Any]:
     for relative, expected in manifest["evidence_files"].items():
         if sha256_file(existing / relative) != expected["sha256"]:
             raise ValueError(f"Evidence changed: {relative}")
-    for relative, expected in manifest["code_files"].items():
+    code_files = manifest["code_files"]
+    if existing == ROOT / "evidence":
+        receipt = json.loads((ROOT / "replay.json").read_text(encoding="utf-8"))
+        if receipt["manifest_sha256"] != sha256_file(existing / "manifest.json"):
+            raise ValueError("Published manifest changed")
+        if receipt["code_files"].keys() != code_files.keys():
+            raise ValueError("Replay code inventory changed")
+        code_files = receipt["code_files"]
+    for relative, expected in code_files.items():
         if sha256_file(ROOT / relative) != expected:
             raise ValueError(f"Code changed: {relative}")
     with tempfile.TemporaryDirectory(prefix="language-replay-") as folder:

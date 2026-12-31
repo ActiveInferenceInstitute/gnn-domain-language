@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from language_study import study
 from language_study.core import HELD_OUT_GROUPS, MAX_TURNS_BY_BUDGET, POLICIES, TRAIN_GROUPS
@@ -15,6 +16,38 @@ class LanguageStudyTests(unittest.TestCase):
         self.assertEqual(protocol["respondent_and_policies"]["max_turns_by_budget"], list(MAX_TURNS_BY_BUDGET))
         self.assertEqual(set(protocol["respondent_and_policies"]["policies"]), set(POLICIES))
         self.assertIn("CoDraw-iCR", " ".join(protocol["limitations"]))
+
+    def test_pilot_gate_rejects_group_leakage(self):
+        train, held, rows = study.run_all()
+        gate = study.summarize([*train[:-1], held[0]], held, rows)["gate_checks"]
+        self.assertFalse(gate["scene_group_split_disjoint"])
+        self.assertFalse(gate["pilot_gate_satisfied"])
+
+    def test_pilot_gate_rejects_an_over_budget_run(self):
+        train, held, rows = study.run_all()
+        self.assertTrue(study.summarize(train, held, rows)["gate_checks"]["pilot_gate_satisfied"])
+        rows[0]["turns"] = rows[0]["max_turns"] + 1
+        gate = study.summarize(train, held, rows)["gate_checks"]
+        self.assertFalse(gate["all_policies_share_respondent_and_budgets"])
+        self.assertFalse(gate["pilot_gate_satisfied"])
+
+    def test_pilot_gate_rejects_an_inconsistent_answer(self):
+        train, held, rows = study.run_all()
+        row = next(row for row in rows if row["respondent_answers"])
+        attribute, value = row["respondent_answers"][0]
+        row["respondent_answers"][0] = (attribute, value + "-corrupted")
+        gate = study.summarize(train, held, rows)["gate_checks"]
+        self.assertFalse(gate["all_policies_share_respondent_and_budgets"])
+        self.assertFalse(gate["pilot_gate_satisfied"])
+
+    def test_pilot_gate_rejects_nonfinite_baseline_loss(self):
+        train, held, rows = study.run_all()
+        baseline = study.empirical_clarification_baseline(train, held)
+        baseline["held_out_log_loss"] = float("inf")
+        with patch.object(study, "empirical_clarification_baseline", return_value=baseline):
+            gate = study.summarize(train, held, rows)["gate_checks"]
+        self.assertFalse(gate["clarification_baseline_finite"])
+        self.assertFalse(gate["pilot_gate_satisfied"])
 
     def test_generate_and_verify_evidence(self):
         with tempfile.TemporaryDirectory() as folder:
