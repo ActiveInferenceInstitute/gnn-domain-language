@@ -126,6 +126,8 @@ def run_policy(
     policy: str,
     max_turns: int = 3,
     clarification_probability_floor: float = 0.1,
+    *,
+    answers: list[tuple[str, str]] | None = None,
 ) -> dict:
     if policy not in POLICIES:
         raise ValueError(f"Unknown policy {policy}")
@@ -151,6 +153,8 @@ def run_policy(
             turns += 1
             break
         value = answer(attribute, scene)
+        if answers is not None:
+            answers.append((attribute, value))
         candidates = [i for i in candidates if scene.objects[i][attribute] == value]
         asked.append(attribute)
         questions += 1

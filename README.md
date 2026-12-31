@@ -45,3 +45,16 @@ PYTHON=python3.15 sh run.sh paper   # requires TEMPLATE_ROOT pinned Template che
 Release a replay showing alternative referents and the question that would separate them. Counterfactual answers require a respondent model. A recorded dialogue supplies one realized path.
 
 See `docs/review.md` and `docs/claims.md` for limitations and claim provenance. Data and software provenance follow citation and FAIR-data practice.
+
+### Replay after the pilot gate correction
+
+The gate checks the actual scene groups and baseline scores, one result per
+scene, policy, and budget, and each recorded answer against the target object.
+The published evidence keeps its original source hashes. The separate
+`replay.json` binds the published manifest to the current source hashes.
+Run `sh run.sh evidence` to check both bindings and `sh run.sh verify` to
+regenerate the pilot and compare its outputs byte for byte. To regenerate
+the receipt, use the `code_files` mapping from a fresh
+`python -m language_study.study run --out NEW_DIRECTORY` manifest after
+checking that its evidence file hashes match the published manifest. Set
+`manifest_sha256` to the SHA-256 of the published `evidence/manifest.json`.

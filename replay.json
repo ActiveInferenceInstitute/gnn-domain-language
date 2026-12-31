@@ -1,0 +1,12 @@
+{
+  "code_files": {
+    "language_study/__init__.py": "d59f7b6efe69507aaa7a9fa4ec9422fec277cfb50fc2f24f201f8abffa48d775",
+    "language_study/core.py": "580e6d169a0cf7146c589584a6a9cd961fa6980bbef04af457bc409de6545bcd",
+    "language_study/study.py": "e9b0e7d3972172654905f75921fb583f4dbc30f12bd262d2d8e6dae17c654920",
+    "run.sh": "43db687dfc7f9e910fc8287d5c882779631b6d19f762f12a7101364f65dea37b",
+    "tests/test_core.py": "68827daaa36d9ce8cff8ccbd59e1d4ce609a47fd980fd1e6ffb74134879b0ae8",
+    "tests/test_publication.py": "960326fd891588f249f489acbff408ec585b7184250c788f7b90043621d8b722",
+    "tests/test_study.py": "a5a6f9d0fbcf1e2fc7c1ef8e51aa4b8d636f05a136a4ad04dcd7cac482c9833e"
+  },
+  "manifest_sha256": "9d4de7c7490f130e259bc02dd8bd64ca21e24371462ae8b8023603bdcea9bee1"
+}
