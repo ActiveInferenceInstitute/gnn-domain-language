@@ -120,7 +120,23 @@ def run_all() -> tuple[list[Scene], list[Scene], list[dict[str, Any]]]:
     return train, held, rows
 
 
+def _has_exact_scene_inventory(scenes: list[Scene], groups: tuple[int, ...]) -> bool:
+    """Check the scene IDs and their group assignments before deriving row keys."""
+    expected = {
+        (scene_id, group_id)
+        for group_id in groups
+        for scene_id in range(group_id * SCENES_PER_GROUP, (group_id + 1) * SCENES_PER_GROUP)
+    }
+    return (
+        len(scenes) == len(expected)
+        and all(type(scene.scene_id) is int and type(scene.group_id) is int for scene in scenes)
+        and {(scene.scene_id, scene.group_id) for scene in scenes} == expected
+    )
+
+
 def shared_respondent_and_budgets(held: list[Scene], rows: list[dict[str, Any]]) -> bool:
+    if not _has_exact_scene_inventory(held, HELD_OUT_GROUPS):
+        return False
     scenes = {scene.scene_id: scene for scene in held}
     expected = {
         (scene_id, policy, budget)
@@ -199,10 +215,7 @@ def summarize(train: list[Scene], held: list[Scene], rows: list[dict[str, Any]])
         "held_out_scenes": len(held),
     }
     gate["pilot_gate_satisfied"] = (
-        train_groups == set(TRAIN_GROUPS)
-        and held_groups == set(HELD_OUT_GROUPS)
-        and len(train) == SCENES_PER_GROUP * len(TRAIN_GROUPS)
-        and len(held) == SCENES_PER_GROUP * len(HELD_OUT_GROUPS)
+        _has_exact_scene_inventory(train, TRAIN_GROUPS)
         and gate["scene_group_split_disjoint"]
         and gate["train_labels_both_classes"]
         and gate["held_out_labels_both_classes"]
