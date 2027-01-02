@@ -48,8 +48,9 @@ See `docs/review.md` and `docs/claims.md` for limitations and claim provenance. 
 
 ### Replay after the pilot gate correction
 
-The gate checks the actual scene groups and baseline scores, one result per
-scene, policy, and budget, and each recorded answer against the target object.
+The gate checks the exact scene IDs and their assigned groups in both splits.
+It requires one result per held-out scene, policy, and budget, checks each
+recorded answer against the target object, and verifies finite baseline scores.
 The published evidence keeps its original source hashes. The separate
 `replay.json` binds the published manifest to the current source hashes.
 Run `sh run.sh evidence` to check both bindings and `sh run.sh verify` to
